@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/bootstrap-5.1.3-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="">
+    <section class="position-sticky top-0 z-dex-1">
+      <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid justify-content-between">
+          <div>
+            <a href="#" class="me- text-uppercase fs-3 text-bool ms-3"
+              >POS MyProject</a
+            >
+          </div>
+          <!-- ------- -->
+          <div class="d-flex justify-content-center py-2 overflow-hidden">
+            <div
+              class="bg-light px-3 d-flex align-items-center rounded-pill overflow-hidden border-custom-search"
+            >
+              <div class="user-search-icon">
+                <span><i class="fa-regular fa-user"></i></span>
+              </div>
+              <input
+                class="custom-input bg-light"
+                type="text"
+                placeholder="searching"
+              />
+              <span class="btn-search"> Search </span>
+            </div>
+          </div>
+          <!-- ----------- -->
+          <div class="d-flex">
+            <button
+              id="toggle-sibar"
+              class="custom-nav-btn d-lg-none"
+              type="submit"
+            >
+              <span><i class="fa-solid fa-alarm-clock"></i></span>
+            </button>
+            <a href="#" class="navbar-brand me-4 d-none d-lg-block">
+              <span class="custom-message"
+                ><i class="fa-regular fa-bell"></i
+              ></span>
+              <div class="text-10px d-inline-flex">
+                Message
+                <sub><span class="msm-cust">1</span></sub>
+              </div>
+            </a>
+            <a id="custom-profile" href="#" class="d-none d-lg-block">
+              <img
+                src="seng.png"
+                alt=""
+                width="37"
+                height="37"
+                class="d-inline-block align-text-top"
+              />
+            </a>
+          </div>
+        </div>
+      </nav>
+    </section>
+
+    <!-- == button event ASIDEBAR====== -->
+
+    <section class="d-flex position-fixed z-dex-1 asideBar asideBartoggle">
+      <div class="bg-dark w-100 h-100 px-3">
+        <div class="d-flex justify-content-between w-100">
+          <a href="#" class="navbar-brand text-light me-4">
+            <span class="custom-message"
+              ><i class="fa-regular fa-bell"></i
+            ></span>
+            <div class="text-10px d-inline-flex">
+              Message
+              <sub><span class="msm-cust">1</span></sub>
+            </div>
+          </a>
+          <div>
+            <button id="hideAsibar" class="custom-nav-btn">
+              <span><i class="fa-solid fa-arrow-left"></i></span>
+            </button>
+          </div>
+        </div>
+        <div class="d-flex flex-column w-100 align-items-center">
+          <a href="#" class="navbar-brand">
+            <div id="custom-profile-2">
+              <img
+                src="seng.png"
+                alt=""
+                width="77"
+                height="77"
+                class="d-inline-block align-text-top"
+              />
+            </div>
+          </a>
+          <h4 class="text-light fs-6 border-2 border-bottom">sengvon orn</h4>
+        </div>
+        <div
+          class="d-flex justify-content-center py-2 overflow-hidden mt-2"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Header -->
+
+    <section class="d-flex w-h position-fixed">
+      <div class="w-25 mx-lg-3 d-flex flex-column align-items-center">
+        <div class="w-100 mt-4 btnClick">
+          <a href="#" class="nav-link text-light"
+            ><span class="me-1 lead"
+              ><i class="fa-brands fa-product-hunt"></i
+            ></span>
+            Add Item
+          </a>
+        </div>
+        <div class="w-100 mt-4 btnClick">
+          <a href="#" class="nav-link text-light">
+            <span class="me-1 lead"><i class="fa-solid fa-list"></i></span>
+            List Item
+          </a>
+        </div>
+        <div class="w-100 mt-4 btnClick">
+          <a href="#" class="nav-link text-light">
+            <span class="me-1 lead"
+              ><i class="fa-solid fa-arrow-up-wide-short"></i
+            ></span>
+            Order Item
+          </a>
+        </div>
+      </div>
+      <!--======Data======= -->
+      <div class="custom-w-h overflow-hidden position-relative">
+        <div>
+          <div id="addItem" class="w-100 h-100 g-position-1 show">
+            <form
+              class="d-flex bg-light gap-5 w-100 h-100 justify-content-evenly text-custom"
+            >
+              <div class="d-flex flex-column gap-5">
+                <div>
+                  <h4>Upload Your Image</h4>
+                  <label for="img" class="custom-img">
+                    <img
+                      id="preview"
+                      src="upload_area.png"
+                      width="150"
+                      alt="Image Preview"
+                    />
+                  </label>
+                  <input
+                    type="file"
+                    id="img"
+                    accept="image/*"
+                    style="display: none"
+                  />
+                </div>
+                <div>
+                  <label> Product Name </label>
+                  <input type="text" class="form-control" />
+                </div>
+                <div>
+                  <label>Product category </label>
+                  <input type="text" class="form-control" />
+                </div>
+                <div>
+                  <label> Product Price </label>
+                  <input type="text" class="form-control" />
+                </div>
+              </div>
+              <div class="w-50">
+                <h4>Descriptions</h4>
+                <textarea
+                  class="form-control h-50"
+                  placeholder="Leave a comment here"
+                ></textarea>
+                <div class="d-flex gap-3 mt-2">
+                  <button type="submit" class="btn btn-primary">sumit</button>
+                  <button type="submit" class="btn btn-danger">clear</button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <!-- List Item -->
+          <div id="ListItem" class="w-100 h-100 g-position-2">
+            <div
+              class="d-flex flex-column w-100 h-100 bg-light overflow-hidden"
+            >
+              <table class="table table-bordered table-striped m-0">
+                <thead>
+                  <tr>
+                    <th>P_Id</th>
+                    <th>P_Name</th>
+                    <th>P_Category</th>
+                    <th>P_Price</th>
+                    <th>P_Quantity</th>
+                    <th>P_Images</th>
+                    <th>P_Total</th>
+                  </tr>
+                </thead>
+              </table>
+              <div class="w-100 custom-overflow">
+                <table class="table table-bordered table-striped">
+                  <tbody>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!--  ==List order== -->
+
+          <div id="Order" class="w-100 h-100 g-position-3">
+            <div
+              class="d-flex flex-column h-100 bg-light w-100 overflow-hidden"
+            >
+              <table class="table table-bordered table-striped m-0">
+                <thead>
+                  <tr>
+                    <th>P_Id</th>
+                    <th>P_Name</th>
+                    <th>P_Category</th>
+                    <th>P_Price</th>
+                    <th>P_Quantity</th>
+                    <th>P_Total</th>
+                    <th>P_Images</th>
+                  </tr>
+                </thead>
+              </table>
+              <div class="w-100 custom-overflow">
+                <table class="table table-bordered table-striped">
+                  <tbody>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                    <tr>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                      <td>name</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  height: 100vh;
+  place-items: center;
+  font-family: sans-serif;
+}
+.profiles {
+  width: 100px;
+  aspect-ratio: 1/1;
+  background: url("9334176.jpg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin: auto;
+  border-radius: 50%;
+  box-sizing: border-box;
+  box-shadow: 7px 7px 10px #cbced1, -7px -7px 10px white;
+}
+#bg-color {
+  background-color: white;
+  box-shadow: 1px 14px 30px #cbced1, 1px 14px 30px white;
+}

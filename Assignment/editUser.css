@@ -1,0 +1,32 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  height: 100vh;
+  place-items: center;
+  font-family: sans-serif;
+}
+#bg-color {
+  background-color: white;
+  box-shadow: 1px 14px 30px #cbced1, 1px 14px 30px white;
+}
+#border {
+  width: 100px;
+  border: 2px solid #3f3f3fd3;
+  border-radius: 50%;
+  overflow: hidden;
+}
+#editeUser {
+  right: 10px;
+  bottom: 33px;
+  height: 0;
+  cursor: pointer;
+}
+#editeUser > img {
+  background: #eaeaea;
+  border-radius: 20px;
+  border: 1px solid #000ea6;
+}

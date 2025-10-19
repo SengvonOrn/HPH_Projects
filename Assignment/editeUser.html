@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://kit.fontawesome.com/07d72eb7ff.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="/bootstrap-5.1.3-dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="editUser.css" />
+  </head>
+  <body>
+    <section id="bg-color" class="container w-25 p-3 rounded-3">
+      <form>
+        <!-- ----- -->
+        <div class="d-flex justify-content-center">
+          <div
+            id="border"
+            class="bg-primary d-flex justify-content-center position-relative"
+          >
+            <div class="profiles">
+              <img
+                id="preview"
+                src="9334176.jpg"
+                width="100"
+                height="100"
+                alt=""
+              />
+            </div>
+            <!-- --- -->
+            <label id="editeUser" class="bg-danger position-absolute" for="img">
+              <img src="camera.png" width="20" alt="Image Preview" />
+            </label>
+            <input
+              type="file"
+              id="img"
+              accept="image/*"
+              style="display: none"
+            />
+          </div>
+        </div>
+        <!-- -------- -->
+        <div class="mb-3">
+          <label class="form-label">Your Name</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter your name"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="Password" class="form-label">Positions</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter your positions"
+            required
+          />
+        </div>
+
+        <div class="d-flex gap-4 align-items-center">
+          <label>Gander</label>
+          <div class="d-flex">
+            <input type="radio" name="G" id="" />
+            <label class="ms-1 lh-sm">Male</label>
+            <input class="ms-3" type="radio" name="G" id="" />
+
+            <label class="ms-1 lh-sm">Female</label>
+          </div>
+        </div>
+        <div class="mt-3 mb-3">
+          <label>Days</label>
+          <input class="ms-2" type="date" name="" id="" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Confirm Password</label>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        <div class="d-flex flex-grow-1 justify-content-between">
+          <div>
+            <input type="checkbox" required />
+            <label class="ms-3 lh-sm">Remenber me</label>
+          </div>
+          <div>
+            <a href="#">
+              <span>Forget Password</span>
+            </a>
+          </div>
+        </div>
+        <div class="mb-3">
+          <button class="btn btn-primary text-center w-100 mt-3">Update</button>
+          <p class="fs-6 text-center mt-3">
+            You want cancel
+            <a href="Register.html" class="text-primary ms-2"
+              ><span>Cancel</span></a
+            >
+          </p>
+        </div>
+      </form>
+    </section>
+    <script src="edite.js"></script>
+  </body>
+</html>

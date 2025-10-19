@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Hubot+Sans:ital,wght@0,200..900;1,200..900&family=Kumar+One&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Hubot Sans", serif;
+}
+body {
+  background-color: #5a5959;
+}
+.text-bool {
+  font-weight: bold;
+  color: #e1059b;
+  text-decoration: none;
+}
+.text-bool:hover {
+  color: #e1059b;
+}
+#custom-profile {
+  width: 40px;
+  aspect-ratio: 1/1;
+  background-repeat: no-repeat;
+  background-size: contain;
+  overflow: hidden;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #dedede;
+  display: flex;
+  align-items: center;
+}
+#custom-profile-2 {
+  width: 80px;
+  aspect-ratio: 1/1;
+  background-repeat: no-repeat;
+  background-size: contain;
+  overflow: hidden;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  display: flex;
+  align-items: center;
+}
+.custom-message {
+  background-color: #f442c7;
+  padding: 2.5px 8px;
+  border-radius: 50%;
+  color: #ffffff;
+}
+.text-10px {
+  font-size: 16px;
+}
+.msm-cust {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 0px 5px;
+  border-radius: 50%;
+  background-color: #e1059b;
+}
+.custom-nav-btn {
+  background-color: #e1059b;
+  padding: 0px 8px;
+  border: none;
+  border-radius: 5px;
+  font-size: 26px;
+  color: white;
+  border: 1px solid #2c2c2c;
+}
+.border-custom-search {
+  margin: 0px 4px;
+  transition: all 0.5s;
+  background: #9230fc;
+}
+.border-custom-search:hover {
+  box-shadow: 0px 0px 3px 1px #ffffffbf;
+}
+.user-search-icon {
+  display: flex;
+  place-content: center;
+  width: 33px;
+  font-size: 15px;
+  padding: 2px 8px;
+  display: flex;
+  align-items: center;
+  color: white;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  background-color: #e1059b;
+}
+.custom-input {
+  outline: none;
+  border: none;
+  width: 100%;
+  padding: 10px 8px;
+  font-family: sans-serif;
+  font-weight: bold;
+  color: #1c1b1b;
+}
+.btn-search {
+  background-color: #e1059b;
+  padding: 3px 8px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-size: bold;
+  color: white;
+  cursor: pointer;
+}
+.custom-nav-btn:focus {
+  transition: all 0.3s ease-in-out;
+  border: 1px solid #cdcdcd;
+  box-shadow: 0px 0px 4px 1px #ffffffbf;
+}
+/* ========================= */
+.z-dex-1 {
+  z-index: 10;
+}
+
+/* =========AsideBar================= */
+.asideBar {
+  width: 400px;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  z-index: 100;
+}
+.asideBartoggle {
+  transform: translate(-100%, 0%);
+}
+.custom-img {
+  display: flex;
+  cursor: pointer;
+  width: 150px;
+  height: 150px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  object-fit: cover;
+  border-radius: 5px;
+  overflow: hidden;
+}
+/* =========Header============== */
+.custom-w-h {
+  width: 100%;
+  height: 100%;
+}
+.w-h {
+  width: 100%;
+  height: 100%;
+}
+.custom-contain {
+  width: 100%;
+  height: 100vh;
+  border-radius: 20px;
+}
+
+.text-custom {
+  color: #160808;
+  font-weight: bold;
+  padding: 10px;
+}
+.btnClick {
+  background-color: #546afa;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  background-image: linear-gradient(to right, #9230fc 0%, #f88f9b 100%);
+  background-size: 200%;
+  background-position: left center;
+}
+.btnClick:hover {
+  background-position: right center;
+  color: #fff;
+}
+
+.custom-overflow {
+  overflow-y: scroll;
+}
+.custom-overflow::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* ======= */
+/* Base positions */
+.g-position-1,
+.g-position-2,
+.g-position-3 {
+  position: absolute;
+  width: 100%;
+  height: 100px;
+  background-color: lightgray;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+/* Starting positions */
+.g-position-1 {
+  transform: translateY(0%);
+}
+.g-position-2 {
+  transform: translateY(100%);
+}
+.g-position-3 {
+  transform: translateY(200%);
+}
+
+/* Visible state */
+.show {
+  opacity: 1;
+}
+
+/* ======= */
+
+@keyframes sidebarAnimationsIn {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes sidebarAnimationsOut {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
